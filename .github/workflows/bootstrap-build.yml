@@ -18,7 +18,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir extracted
-          unzip -q FOOTBALL_UNIVERSE_Android_Project_v2.zip -d extracted
+          unzip -q FOOTBALL_UNIVERSE_Android_Project_v2_FIXED.zip -d extracted
 
           SETTINGS_FILE=$(find extracted -type f -name settings.gradle.kts -print -quit)
 
