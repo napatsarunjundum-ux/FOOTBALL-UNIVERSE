@@ -17,7 +17,11 @@ jobs:
 
       - name: Extract Android project
         run: |
-          mkdir extracted
+          pwd
+          ls -lah
+          file FOOTBALL_UNIVERSE_FIXED.zip
+          unzip -t FOOTBALL_UNIVERSE_FIXED.zip
+          mkdir -p extracted
           unzip -q FOOTBALL_UNIVERSE_FIXED.zip -d extracted
 
           SETTINGS_FILE=$(find extracted -type f -name settings.gradle.kts -print -quit)
@@ -42,13 +46,13 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      
-      
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
-        with:
-          accept-android-sdk-licenses: true
-          packages: platform-tools platforms;android-35 build-tools;35.0.0
+
+      - name: Install Android SDK
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
       - name: Build APK
         run: gradle --no-daemon :app:assembleDebug
 
@@ -57,3 +61,5 @@ jobs:
         with:
           name: FOOTBALL-UNIVERSE-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
+
